@@ -9,21 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-panel: #1a1a1a;
-    --bg-card: #ffffff;
-    --text-main: #1a1a1a;
-    --text-muted: #666666;
-    --text-light: #e0e0e0;
-    --text-light-muted: #999999;
-    --gold-primary: #b89b5e;
-    --gold-bright: #f2dc76;
-    --line: #ebebeb;
-    --border-dark: #333333;
-    
-    --radius-sm: 8px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-    --shadow-card: 0 10px 40px rgba(0,0,0,0.08);
+    --bg-panel: #1a1a1a; --bg-card: #ffffff;
+    --text-main: #1a1a1a; --text-muted: #666666; --text-light: #e0e0e0; --text-light-muted: #999999;
+    --gold-primary: #b89b5e; --gold-bright: #f2dc76; --line: #ebebeb; --border-dark: #333333;
+    --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --shadow-card: 0 10px 40px rgba(0,0,0,0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   
@@ -31,22 +20,11 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
     background: linear-gradient(180deg, #000000 0%, #0a0a0a 15%, #121212 100%);
     background-attachment: fixed;
-    color: var(--text-main); 
-    line-height: 1.6; 
-    -webkit-font-smoothing: antialiased; 
-    min-height: 100vh;
+    color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
   
-  .top-nav { 
-    padding: 24px 40px; 
-    display: flex; 
-    align-items: center; 
-  }
-  .logo-img { 
-    height: 90px; 
-    width: auto; 
-    object-fit: contain; 
-  }
+  .top-nav { padding: 24px 40px; display: flex; align-items: center; }
+  .logo-img { height: 90px; width: auto; object-fit: contain; }
 
   .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 100px; }
   
@@ -93,8 +71,13 @@
   .badge-pill.gold { background: var(--gold-primary); color: #111; border: none; }
 
   .result-body { padding: 36px; }
-  .rec-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
-  .rec-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  
+  /* 新增：并列推荐的样式 */
+  .rec-group-title { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--text-main); margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .rec-card { background: #fafafa; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; }
+  
+  .rec-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+  .rec-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
 
   .alert-box { background: #fff9eb; border-left: 3px solid var(--gold-primary); padding: 16px; border-radius: 4px; margin-bottom: 24px; font-size: 14px; color: #5c450c; display: flex; gap: 12px; align-items: flex-start; }
   .alert-box.warn { background: #fff0f0; border-left-color: #d9534f; color: #a33a2a; }
@@ -106,11 +89,11 @@
   li::before { content: '—'; position: absolute; left: 0; color: var(--gold-primary); }
   
   .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-  .data-card { background: #f9f9f9; padding: 20px; border-radius: var(--radius-sm); }
+  .data-card { background: #fff; padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
   .data-card .num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--text-main); line-height: 1; }
   .data-card .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
-  .alt-section { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .alt-section { margin-top: 40px; border-top: 2px dashed var(--line); padding-top: 24px; }
   .alt-card { background: #fdfdfd; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; display: flex; gap: 20px; align-items: center; }
   .alt-info h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 4px; }
   .alt-info p { font-size: 12px; color: var(--text-muted); }
@@ -136,12 +119,11 @@
     <div class="panel-form">
       <h2>Agent Details</h2>
 
-      <!-- 关键修改：添加了 autocomplete="off" 属性，彻底关闭浏览器的历史记录白框 -->
       <label for="name">经纪人姓名 (可选)</label>
-      <input id="name" placeholder="例如：Jason" autocomplete="off">
+      <input id="name" placeholder="例如：Jason" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
 
       <label for="address">住址 / 培训地点</label>
-      <input id="address" placeholder="例如：Cupertino, CA 或 95129" autocomplete="off">
+      <input id="address" placeholder="例如：Cupertino, CA 或 95129" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
       <div class="hint" style="font-size:11px; color:#666; margin-top:6px;">用于计算离地标的直线距离</div>
 
       <label>主要交易区域</label>
@@ -241,6 +223,61 @@
     return Array.from(document.querySelectorAll('input[name="area"]:checked')).map(cb => cb.value);
   }
 
+  // 生成单个卡片 HTML 的函数
+  function generateCardHTML(b, areas, hasMls, isPrimary) {
+    const distText = b.dist != null ? `${b.dist.toFixed(1)} miles from your location` : 'Location not recognized';
+    const orderBadge = b.mlsOrder === 'board_first'
+      ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 Board 后 MLS</span>'
+      : b.mlsOrder === 'mls_first'
+        ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 MLS 后 Board</span>'
+        : '<span class="badge-pill">加入顺序需确认</span>';
+
+    return `
+      <div class="rec-card">
+        <div class="rec-title">${b.short}</div>
+        <div class="rec-sub">${b.name}</div>
+        ${isPrimary ? orderBadge : ''}
+        
+        <div class="data-grid">
+          <div class="data-card">
+            <div class="num">${b.bqAgents}</div>
+            <div class="lbl">BQ 活跃经纪人预估</div>
+          </div>
+          <div class="data-card">
+            <div class="num" style="font-size:18px; margin-top:6px; font-family:'Inter',sans-serif;">${distText}</div>
+            <div class="lbl">直线距离预估</div>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top: 24px;">
+          <h3>Matching Highlights</h3>
+          <ul>
+            <li>覆盖区域：${b.covers.filter(c => areas.includes(c)).map(c => AREA_LABEL[c] || c).join('、')}</li>
+            <li>${b.mlsOrderText}</li>
+            ${b.commercial ? '<li>该 Board 特别适合大量商业交易</li>' : ''}
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>Key Actions</h3>
+          <div class="alert-box ${b.mlsOrder === 'board_first' || hasMls === 'yes' ? 'warn' : ''}">
+            <div>
+              <strong>操作提示：</strong><br>
+              ${b.mlsOrderText}<br>
+              ${hasMls === 'yes' && b.mlsOrder === 'board_first' ? '<strong>注意：您已有 MLS 账号，但该 Board 要求先 Board 后 MLS，请务必电话确认！</strong>' : ''}
+            </div>
+          </div>
+          <ul>
+            <li>Office: ${b.office}</li>
+            <li>Phone: ${b.phone}　|　Web: <a href="${b.site}" target="_blank" rel="noopener">${b.site}</a></li>
+            <li>需向 Board 确认：价格、billing cycle、MLS 覆盖范围、lockbox system。</li>
+            ${b.notes.map(n => `<li>${n}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
   function run() {
     const name = $('name').value.trim();
     const address = $('address').value.trim();
@@ -297,7 +334,6 @@
             <ul>
               <li>提交 BQ 咨询/申请表：<a href="https://bqrealtygroup.com/thebqteam/office-policy-and-instruction/641-bq%E3%80%81" target="_blank" rel="noopener">BQ 申请表与咨询</a></li>
               <li>公司会先评估是否有其他已加入 Board 适合你的情况；若无，再评估新增 Board 的成本。</li>
-              <li>请同时联系目标 Board 确认价格、billing cycle 与 MLS 覆盖范围。</li>
             </ul>
           </div>
         </div>
@@ -305,75 +341,34 @@
       return;
     }
 
-    const primary = matched[0];
-    const alternates = matched.slice(1, 3);
-
-    const orderBadge = primary.mlsOrder === 'board_first'
-      ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 Board 后 MLS</span>'
-      : primary.mlsOrder === 'mls_first'
-        ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 MLS 后 Board</span>'
-        : '<span class="badge-pill">加入顺序需确认</span>';
-
-    const distText = primary.dist != null
-      ? `${primary.dist.toFixed(1)} miles from your location`
-      : 'Location not recognized';
+    // 获取分数最高的推荐（如果分数相同，则并列展示）
+    const topScore = matched[0].score;
+    const primaries = matched.filter(b => topScore - b.score < 100); // 分数差距极小视为并列
+    const alternates = matched.filter(b => topScore - b.score >= 100);
 
     resultEmpty.style.display = 'none';
     resultContent.style.display = 'block';
 
+    let primariesHTML = `<div class="rec-group-title">Top Recommendations</div>`;
+    primaries.forEach((p, index) => {
+        primariesHTML += generateCardHTML(p, areas, hasMls, index === 0);
+    });
+
     resultContent.innerHTML = `
       <div class="hero-image">
         <div class="hero-badge">
-          <span class="badge-pill gold">Top Recommendation</span>
-          ${orderBadge}
+          <span class="badge-pill gold">Recommendation</span>
         </div>
       </div>
       
       <div class="result-body">
-        <div class="rec-title">${primary.short}</div>
-        <div class="rec-sub">${primary.name}</div>
-
-        <div class="data-grid">
-          <div class="data-card">
-            <div class="num">${primary.bqAgents}</div>
-            <div class="lbl">BQ 活跃经纪人预估</div>
-          </div>
-          <div class="data-card">
-            <div class="num" style="font-size:18px; margin-top:6px; font-family:'Inter',sans-serif;">${distText}</div>
-            <div class="lbl">直线距离预估</div>
-          </div>
-        </div>
-
-        <div class="section" style="margin-top: 24px;">
-          <h3>Matching Highlights</h3>
-          <ul>
-            <li>覆盖区域：${primary.covers.filter(c => areas.includes(c)).map(c => AREA_LABEL[c] || c).join('、')}</li>
-            <li>${primary.mlsOrderText}</li>
-            ${primary.commercial ? '<li>该 Board 特别适合大量商业交易</li>' : ''}
-          </ul>
-        </div>
-
-        <div class="section">
-          <h3>Key Actions</h3>
-          <div class="alert-box ${primary.mlsOrder === 'board_first' || hasMls === 'yes' ? 'warn' : ''}">
-            <div>
-              <strong>操作提示：</strong><br>
-              ${primary.mlsOrderText}<br>
-              ${hasMls === 'yes' && primary.mlsOrder === 'board_first' ? '<strong>注意：您已有 MLS 账号，但该 Board 要求先 Board 后 MLS，请务必电话确认！</strong>' : ''}
-            </div>
-          </div>
-          <ul>
-            <li>Office: ${primary.office}</li>
-            <li>Phone: ${primary.phone}　|　Web: <a href="${primary.site}" target="_blank" rel="noopener">${primary.site}</a></li>
-            <li>需向 Board 确认：价格、billing cycle、MLS 覆盖范围、lockbox system。</li>
-            ${primary.notes.map(n => `<li>${n}</li>`).join('')}
-          </ul>
-        </div>
+        ${primariesHTML}
 
         <div class="section">
           <h3>Process Next Step</h3>
           <ul>
             <li><strong>下载 BQ 官方申请表：</strong> <a href="https://bqrealtygroup.com/thebqteam/office-policy-and-instruction/641-bq%E3%80%81" target="_blank" rel="noopener" style="font-weight:600;">点击此处进入 BQ 申请页面</a></li>
+            <li><strong>回收确认表单：</strong> <a href="board-selection.html" target="_blank" style="font-weight:600; color:var(--gold-primary); border-bottom:2px solid var(--gold-primary);">请点击此处选择您最终决定加入的 Board 并下载信息汇总表</a></li>
             <li>填写后发 HR (hr@bqrealtygroup.com) 检查 → DocuSign 给 broker@bqrealtygroup.com 签字 (Jing Qin) → 发送给 Board。</li>
           </ul>
         </div>
