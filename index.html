@@ -1,409 +1,556 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BQ agent board recommend</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BQ Board Recommender</title>
 <style>
-  :root {
-    --bg-panel: #1a1a1a; --bg-card: #ffffff;
-    --text-main: #1a1a1a; --text-muted: #666666; --text-light: #e0e0e0; --text-light-muted: #999999;
-    --gold-primary: #b89b5e; --gold-bright: #f2dc76; --line: #ebebeb; --border-dark: #333333;
-    --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --shadow-card: 0 10px 40px rgba(0,0,0,0.08);
+  :root{
+    --bg:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --line:#2a2f38;
+    --gold:#c9a961; --gold2:#e0c07a; --text:#e8eaed; --muted:#9aa3ad;
+    --red:#e5484d; --green:#3fb950; --blue:#58a6ff; --warn:#d29922;
+    --radius:14px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  html, body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
-    background: linear-gradient(180deg, #000000 0%, #0a0a0a 15%, #121212 100%);
-    background-attachment: fixed;
-    color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
+  .wrap{display:grid;grid-template-columns:380px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:24px}
+  @media(max-width:960px){.wrap{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .panel h1,.panel h2{margin:0 0 4px;font-weight:600}
+  .title-gold{color:var(--gold2);font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:12px;margin-top:4px}
+  .hr{height:1px;background:var(--line);margin:16px 0}
+  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+  .req{color:var(--red);margin-left:2px;font-weight:700}
+  input[type="text"],select,textarea{
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:10px 12px;font-size:14px;outline:none
   }
-  
-  .top-nav { padding: 24px 40px; display: flex; align-items: center; }
-  .logo-img { height: 90px; width: auto; object-fit: contain; }
-
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 100px; }
-  
-  header.hero { margin-bottom: 50px; text-align: center; }
-  h1 { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--bg-card); margin-bottom: 16px; letter-spacing: -0.01em; font-weight: 500; }
-  .sub { color: var(--text-light-muted); font-size: 16px; max-width: 680px; margin: 0 auto; font-weight: 300; }
-
-  .grid { display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: start; }
-  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
-
-  .panel-form { background: var(--bg-panel); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-  .panel-form h2 { font-family: 'Playfair Display', serif; color: var(--gold-primary); font-size: 22px; font-weight: 500; margin-bottom: 24px; border-bottom: 1px solid var(--border-dark); padding-bottom: 16px; }
-
-  label { display: block; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light-muted); margin: 20px 0 8px; }
-  input, select { width: 100%; padding: 12px 16px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); font-size: 14px; background: #222; color: #fff; outline: none; transition: border-color .2s; font-family: 'Inter', sans-serif; }
-  input:focus, select:focus { border-color: var(--gold-primary); }
-  input::placeholder { color: #555; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .checkline { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 13px; color: var(--text-light-muted); cursor: pointer; }
-  .checkline input { width: auto; accent-color: var(--gold-primary); cursor: pointer; }
-
-  .area-group { border: 1px solid var(--border-dark); border-radius: var(--radius-sm); padding: 16px; background: #222; max-height: 240px; overflow-y: auto; font-size: 13px; }
-  .area-group label { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px 0; font-weight: 400; cursor: pointer; line-height: 1.4; color: var(--text-light); text-transform: none; letter-spacing: 0; }
-  .area-group label:last-child { margin-bottom: 0; }
-  .area-group input[type="checkbox"] { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--gold-primary); cursor: pointer; }
-
-  button { margin-top: 28px; width: 100%; padding: 16px; border: 0; border-radius: var(--radius-sm); background: var(--gold-primary); color: #111; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: background .2s; font-family: 'Inter', sans-serif; }
-  button:hover { background: var(--gold-bright); }
-  button.secondary { background: transparent; color: var(--text-light-muted); border: 1px solid var(--border-dark); margin-top: 12px; }
-  button.secondary:hover { color: #fff; border-color: #555; }
-
-  .panel-result { background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: 0 20px 60px rgba(0,0,0,0.5); min-height: 600px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
-  
-  .result-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 600px; color: var(--text-muted); text-align: center; padding: 40px; background: #fafafa; }
-  .result-empty svg { width: 48px; height: 48px; color: var(--gold-primary); margin-bottom: 20px; }
-  .result-empty h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 500; color: var(--text-main); margin-bottom: 8px; }
-
-  .result-content { display: none; animation: fadeIn .4s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  
-  .hero-image { width: 100%; height: 160px; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); position: relative; border-bottom: 3px solid var(--gold-primary); display: flex; align-items: flex-end; }
-  .hero-badge { position: absolute; bottom: 20px; left: 30px; display: flex; gap: 8px; }
-  .badge-pill { background: rgba(255,255,255,0.1); backdrop-filter: blur(4px); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); }
-  .badge-pill.gold { background: var(--gold-primary); color: #111; border: none; }
-
-  .result-body { padding: 36px; }
-  
-  /* 新增：并列推荐的样式 */
-  .rec-group-title { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--text-main); margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-  .rec-card { background: #fafafa; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; }
-  
-  .rec-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
-  .rec-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-
-  .alert-box { background: #fff9eb; border-left: 3px solid var(--gold-primary); padding: 16px; border-radius: 4px; margin-bottom: 24px; font-size: 14px; color: #5c450c; display: flex; gap: 12px; align-items: flex-start; }
-  .alert-box.warn { background: #fff0f0; border-left-color: #d9534f; color: #a33a2a; }
-
-  .section { margin-bottom: 28px; }
-  .section h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
-  ul { list-style: none; }
-  li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 14px; color: #333; }
-  li::before { content: '—'; position: absolute; left: 0; color: var(--gold-primary); }
-  
-  .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-  .data-card { background: #fff; padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
-  .data-card .num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--text-main); line-height: 1; }
-  .data-card .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-
-  .alt-section { margin-top: 40px; border-top: 2px dashed var(--line); padding-top: 24px; }
-  .alt-card { background: #fdfdfd; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; display: flex; gap: 20px; align-items: center; }
-  .alt-info h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 4px; }
-  .alt-info p { font-size: 12px; color: var(--text-muted); }
-
-  a { color: var(--gold-primary); text-decoration: none; border-bottom: 1px solid rgba(184,155,94,0.3); }
-  a:hover { border-bottom-color: var(--gold-primary); }
-  .footer { text-align: center; font-size: 12px; color: var(--text-light-muted); margin-top: 40px; }
+  input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .btn{width:100%;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1a1a}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);margin-top:10px}
+  .btn-sm{width:auto;padding:7px 12px;font-size:12px;margin-top:0}
+  /* county multi-select */
+  .county-box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;max-height:260px;overflow:auto;padding:6px}
+  .group-title{font-size:11px;color:var(--gold2);padding:6px 8px 2px;letter-spacing:.4px}
+  .county-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .county-item:hover{background:#222731}
+  .county-item input{accent-color:var(--gold)}
+  .county-item small{color:var(--muted);margin-left:auto;font-size:11px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{background:#222731;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--text)}
+  .search{width:100%;margin-bottom:6px}
+  /* right */
+  .badge{display:inline-block;background:var(--gold);color:#1a1a1a;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
+  .badge-red{background:var(--red);color:#fff;margin-left:8px}
+  .card{background:#fff;color:#111;border-radius:14px;padding:22px;margin-top:16px}
+  .card h3{margin:0;font-family:Georgia,serif;font-size:26px}
+  .card .org{color:#555;font-size:13px;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .stat{border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+  .stat .num{font-size:26px;font-weight:700}
+  .stat .lbl{font-size:12px;color:#666}
+  .stat .tag{font-size:11px;color:#999;margin-top:4px}
+  .sec-title{font-size:12px;letter-spacing:.6px;color:#666;font-weight:700;margin:18px 0 8px}
+  .hl{color:#333;font-size:13px;margin:6px 0}
+  .tip{background:#fff8e1;border-left:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:13px;color:#333}
+  .steps{margin:10px 0 0;padding-left:18px;color:#333;font-size:13px}
+  .steps li{margin:6px 0}
+  .muted{color:#777;font-size:12px}
+  /* feedback form */
+  .feedback{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .feedback summary{cursor:pointer;color:var(--gold2);font-weight:600}
+  .feedback .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .checklist{display:grid;gap:6px;margin-top:8px}
+  .checklist label{display:flex;align-items:center;gap:8px;color:#333;margin:0;font-size:13px}
+  .checklist input{accent-color:#111}
+  .snapshot{font-size:11px;color:var(--muted);margin-top:6px}
+  .toast{position:fixed;right:20px;bottom:20px;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;font-size:13px}
+  .toast.show{opacity:1}
+  .warnbox{background:#2a1f1f;border:1px solid #5a2a2a;color:#ffb4b4;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px}
+  .okbox{background:#1f2a1f;border:1px solid #2a5a2a;color:#b4ffb4;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px}
 </style>
 </head>
 <body>
-
-<div class="top-nav">
-  <img src="logo.png" alt="BQ REALTY Logo" class="logo-img">
-</div>
-
 <div class="wrap">
-  <header class="hero">
-    <h1>Board Recommendation</h1>
-    <p class="sub">为经纪人量身定制的 Board 与 MLS 匹配系统。基于交易区域、地标距离及活跃经纪人分布，为您筛选最合适的执业平台。</p>
-  </header>
 
-  <div class="grid">
-    <div class="panel-form">
-      <h2>Agent Details</h2>
+  <!-- ============ 左侧表单 ============ -->
+  <section class="panel">
+    <div class="title-gold">Agent Details</div>
+    <div class="sub">* 为必填项，用于生成推荐和回收进度</div>
+    <div class="hr"></div>
 
-      <label for="name">经纪人姓名 (可选)</label>
-      <input id="name" placeholder="例如：Jason" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
+    <label>经纪人姓名（可选）</label>
+    <input id="agentName" type="text" placeholder="例如：Jason" />
 
-      <label for="address">住址 / 培训地点</label>
-      <input id="address" placeholder="例如：Cupertino, CA 或 95129" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-      <div class="hint" style="font-size:11px; color:#666; margin-top:6px;">用于计算离地标的直线距离</div>
+    <label>住址 / 培训地点<span class="req">*</span></label>
+    <input id="address" type="text" placeholder="例如：San Jose, CA 或 95112" autocomplete="off" />
+    <div class="hint">支持城市名或邮编，用于估算到 Board 办公室的距离</div>
 
-      <label>主要交易区域</label>
-      <div class="area-group">
-        <label><input type="checkbox" name="area" value="south_bay"> <span>南湾 / Silicon Valley</span></label>
-        <label><input type="checkbox" name="area" value="san_jose"> <span>San Jose 市区 / Santa Clara</span></label>
-        <label><input type="checkbox" name="area" value="east_bay"> <span>东湾 / East Bay</span></label>
-        <label><input type="checkbox" name="area" value="san_mateo"> <span>San Mateo County</span></label>
-        <label><input type="checkbox" name="area" value="sf"> <span>San Francisco</span></label>
-        <label><input type="checkbox" name="area" value="orange"> <span>Orange County</span></label>
-        <label><input type="checkbox" name="area" value="sacramento"> <span>Sacramento</span></label>
-        <label><input type="checkbox" name="area" value="contra_costa"> <span>Contra Costa</span></label>
-        <label><input type="checkbox" name="area" value="berkeley"> <span>Berkeley / bridgeMLS</span></label>
-        <label><input type="checkbox" name="area" value="commercial"> <span>商业交易 / 生意买卖</span></label>
-        <label><input type="checkbox" name="area" value="other"> <span>其他 / 跨区域</span></label>
-      </div>
+    <label>主要交易区域<span class="req">*</span></label>
+    <input id="countySearch" class="search" type="text" placeholder="搜索 County，如 Monterey、Marin" />
+    <div id="countyBox" class="county-box"></div>
+    <div id="countyChips" class="chips"></div>
+    <div class="hint">按 Board 分区地图的 County 归类；可多选，跨 Board 会提示。</div>
 
-      <div class="row">
-        <div>
-          <label for="hasMls">已有 MLS 账号</label>
-          <select id="hasMls">
-            <option value="unknown">不确定</option>
-            <option value="yes">有</option>
-            <option value="no">无</option>
-          </select>
-        </div>
-        <div>
-          <label for="commercialSelect">主要做商业地产</label>
-          <select id="commercialSelect">
-            <option value="no">否</option>
-            <option value="yes">是</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="checkline">
-        <input type="checkbox" id="acceptExisting" checked>
-        <span>优先选择 BQ 已加入的 Board</span>
-      </label>
-
-      <button id="run">Generate Recommendation</button>
-      <button id="reset" class="secondary">Clear Form</button>
+    <!-- Orange County 城市查找 -->
+    <div id="ocWrap" style="display:none">
+      <label>Orange County 城市查找（City Key Guide）</label>
+      <input id="ocCitySearch" type="text" placeholder="输入城市，如 Irvine / Anaheim / Newport Beach" />
+      <select id="ocCitySelect"><option value="">— 选择城市查看对应 Board/MLS —</option></select>
+      <div id="ocResult" class="hint"></div>
     </div>
 
-    <div class="panel-result">
-      <div id="result-empty" class="result-empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        <h3>Awaiting Your Preferences</h3>
-        <p>请在左侧填写您的交易区域与信息，<br>系统将为您生成专属的 Board 推荐报告。</p>
+    <div class="row">
+      <div>
+        <label>已有 MLS 账号<span class="req">*</span></label>
+        <select id="hasMLS">
+          <option value="不确定">不确定</option>
+          <option value="是">是</option>
+          <option value="否">否</option>
+        </select>
+        <div class="hint">选“不确定”可先继续，加入前需确认</div>
       </div>
-      
-      <div id="result-content" class="result-content"></div>
+      <div>
+        <label>主要做商业地产<span class="req">*</span></label>
+        <select id="commercial">
+          <option value="否">否</option>
+          <option value="是">是</option>
+        </select>
+      </div>
     </div>
-  </div>
-  
-  <div class="footer">Data source: BQ Board Files.</div>
+
+    <label style="display:flex;align-items:center;gap:8px;color:var(--text);margin-top:14px">
+      <input id="preferBQ" type="checkbox" checked style="width:auto;accent-color:var(--gold)" />
+      优先选择 BQ 已加入的 BOARD
+    </label>
+
+    <button id="generateBtn" class="btn btn-gold">GENERATE RECOMMENDATION</button>
+    <button id="clearBtn" class="btn btn-ghost">CLEAR FORM</button>
+  </section>
+
+  <!-- ============ 右侧推荐 ============ -->
+  <section class="panel">
+    <span class="badge">Recommendation</span>
+    <span class="badge badge-red" id="orderBadge">关键：先 MLS 后 Board</span>
+    <div class="snapshot" id="snapshot"></div>
+
+    <div id="resultArea">
+      <div class="card">
+        <h3>请填写左侧信息</h3>
+        <div class="org">生成后这里会显示 Top Recommendation、匹配理由、操作步骤与进度回收。</div>
+      </div>
+    </div>
+  </section>
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script>
-(function () {
-  const BOARDS = [
-    { id: 'SILVAR', name: 'Silicon Valley Association of REALTORS®', short: 'SILVAR', office: '19400 Stevens Creek Blvd, Cupertino', city: 'Cupertino', phone: '408-200-0100', site: 'https://www.silvar.org', covers: ['south_bay', 'san_jose'], mlsOrder: 'mls_first', mlsOrderText: '先加入 MLSListings，再填写 SILVAR Board 申请。', notes: ['南湾首选 Board', '申请表发至 membership@silvar.org', '建议电话跟进加速审批'], commercial: false, bqAgents: 48 },
-    { id: 'BAYEAST', name: 'Bay East Association of REALTORS®', short: 'Bay East', office: '7021 Koll Center Pkwy, Pleasanton', city: 'Pleasanton', phone: '(925) 730-4060', site: 'https://bayeast.org', covers: ['east_bay'], mlsOrder: 'board_first', mlsOrderText: '先填 Bay East Board 申请，由 Board 代为申请 MLS；自行申请的 MLS 无法加入 Bay East。', notes: ['东湾首选 Board', '极其严格，务必先 Board 后 MLS'], commercial: false, bqAgents: 35 },
-    { id: 'SCCAOR', name: 'Santa Clara County Association of REALTORS®', short: 'SCCAOR', office: '1651 North First Street, San Jose', city: 'San Jose', phone: '(408) 445-8500', site: 'http://www.sccaor.com', covers: ['san_jose', 'south_bay'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['San Jose 核心区首选', '发送邮件至 membership@sccaor.com'], commercial: false, bqAgents: 42 },
-    { id: 'SAMCAR', name: 'San Mateo County Association of REALTORS®', short: 'SAMCAR', office: '850 Woodside Way, San Mateo', city: 'San Mateo', phone: '(650) 696-8200', site: 'https://www.samcar.org', covers: ['san_mateo'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['San Mateo County 首选', '半岛地区房源集中'], commercial: false, bqAgents: 28 },
-    { id: 'OCREALTORS', name: 'Orange County REALTORS®', short: 'Orange County', office: 'Fountain Valley / Laguna Hills', city: 'Fountain Valley', phone: '714-375-9313', site: 'https://www.ocrealtors.org', covers: ['orange'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['Orange County 业务首选'], commercial: false, bqAgents: 15 },
-    { id: 'OBAR', name: 'OBAR & bridgeMLS', short: 'OBAR', office: '2855 Telegraph Avenue, Berkeley', city: 'Berkeley', phone: '925.363.2333', site: 'https://www.bridgemls.com', covers: ['berkeley', 'east_bay'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['东湾北部 / bridgeMLS 系统'], commercial: false, bqAgents: 12 },
-    { id: 'SFAR', name: 'San Francisco Association of REALTORS®', short: 'SFAR', office: '301 Grove Street, San Francisco', city: 'San Francisco', phone: '(415) 431-8500', site: 'https://www.sfrealtors.com', covers: ['sf'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['旧金山市区首选', '高端公寓及商业物业'], commercial: false, bqAgents: 20 },
-    { id: 'SAR', name: 'Sacramento Association of Realtors®', short: 'SAR & Metrolist', office: '2003 Howe Avenue, Sacramento', city: 'Sacramento', phone: '(916) 922-7711', site: 'https://www.sacrealtor.org', covers: ['sacramento'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['Sacramento 地区首选'], commercial: false, bqAgents: 5 },
-    { id: 'CCAR', name: 'Contra Costa Association of Realtors®', short: 'CCAR', office: '1870 Olympic Blvd, Walnut Creek', city: 'Walnut Creek', phone: '925.295.1270', site: 'https://ccartoday.com', covers: ['contra_costa'], mlsOrder: 'confirm', mlsOrderText: '加入顺序请先电话向 Board 确认。', notes: ['Contra Costa 地区首选'], commercial: false, bqAgents: 10 },
-    { id: 'CABB', name: 'CA Association of Business Brokers', short: 'CABB', office: '4747 N. First Street, Fresno', city: 'Fresno', phone: '866-972-2220', site: 'https://cabb.org', covers: ['commercial'], mlsOrder: 'confirm', mlsOrderText: '联系 CABB 确认加入细节。', notes: ['商业并购与生意买卖首选', '提供专业商业交易 Forms', '可用折扣码: sfmjc5s6j'], commercial: true, bqAgents: 8 }
-  ];
+/* =========================================================
+   1. 数据：Board 分区（按地图 County 级）
+   ========================================================= */
+const BOARD_GROUPS = [
+  { board:"BAREIS", counties:["Mendocino County","Sonoma County","Napa County","Solano County","Marin County"] },
+  { board:"Bay East", counties:["Alameda County","Contra Costa County"] },
+  { board:"BridgeMLS", counties:["Contra Costa County","Alameda County"], note:"与 Bay East 部分重叠" },
+  { board:"CCAR", counties:["Contra Costa County"], note:"Contra Costa 本地 Board" },
+  { board:"MetroList", counties:["Nevada County","Placer County","El Dorado County","Amador County","Sacramento County","San Joaquin County","Stanislaus County","Merced County","Yolo County"] },
+  { board:"MLSListings", counties:["San Mateo County","Santa Clara County","Santa Cruz County","San Benito County","Monterey County"] },
+  { board:"SFARMLS", counties:["San Francisco County"] },
+  { board:"Orange County REALTORS", counties:["Orange County"], note:"南加，独立于北加地图" }
+];
 
-  const GEO = { 'cupertino': [37.3229, -122.0322], 'sunnyvale': [37.3688, -122.0363], 'santa clara': [37.3541, -121.9552], 'san jose': [37.3382, -121.8863], 'los gatos': [37.2358, -121.9624], 'saratoga': [37.2638, -122.0230], 'campbell': [37.2872, -121.9500], 'pleasanton': [37.6624, -121.8747], 'fremont': [37.5485, -121.9886], 'hayward': [37.6688, -122.0808], 'livermore': [37.6819, -121.7680], 'san mateo': [37.5630, -122.3255], 'daly city': [37.6879, -122.4702], 'redwood city': [37.4852, -122.2364], 'san francisco': [37.7749, -122.4194], 'oakland': [37.8044, -122.2712], 'berkeley': [37.8715, -122.2730], 'walnut creek': [37.9101, -122.0652], 'concord': [37.9779, -122.0311], 'sacramento': [38.5816, -121.4944], 'fountain valley': [33.7097, -117.9537], 'laguna hills': [33.6125, -117.7128], 'fresno': [36.7378, -119.7871] };
+/* Board 办公室（用于距离估算，按城市中心粗算） */
+const BOARD_OFFICES = {
+  "BAREIS": { city:"Santa Rosa", lat:38.4404, lng:-122.7141, phone:"", web:"https://www.bareis.com" },
+  "Bay East": { city:"Fremont", lat:37.5483, lng:-121.9886, phone:"", web:"https://www.bayeast.org" },
+  "BridgeMLS": { city:"Oakland", lat:37.8044, lng:-122.2712, phone:"", web:"https://www.bridgemls.com" },
+  "CCAR": { city:"Walnut Creek", lat:37.9101, lng:-122.0652, phone:"", web:"https://www.ccar.org" },
+  "MetroList": { city:"Sacramento", lat:38.5816, lng:-121.4944, phone:"", web:"https://www.metrolist.com" },
+  "MLSListings": { city:"San Jose", lat:37.3382, lng:-121.8863, phone:"", web:"https://www.mlslistings.com" },
+  "SFARMLS": { city:"San Francisco", lat:37.7749, lng:-122.4194, phone:"", web:"https://www.sfarmls.com" },
+  "Orange County REALTORS": { city:"Laguna Hills", lat:33.6100, lng:-117.7000, phone:"714-375-9313", web:"https://www.ocrealtors.org" }
+};
 
-  const AREA_LABEL = { south_bay: '南湾 / Silicon Valley', san_jose: 'San Jose / Santa Clara County', east_bay: '东湾', san_mateo: 'San Mateo County', sf: 'San Francisco', orange: 'Orange County', sacramento: 'Sacramento', contra_costa: 'Contra Costa', berkeley: 'Berkeley / bridgeMLS', commercial: '商业交易 / 生意买卖', other: '其他 / 跨区域' };
-  const $ = (id) => document.getElementById(id);
+/* 城市 → 坐标（示例库，可替换为完整城市库/接口） */
+const CITY_COORDS = {
+  "san jose":{lat:37.3382,lng:-121.8863},"san diego":{lat:32.7157,lng:-117.1611},
+  "san francisco":{lat:37.7749,lng:-122.4194},"oakland":{lat:37.8044,lng:-122.2712},
+  "sacramento":{lat:38.5816,lng:-121.4944},"fremont":{lat:37.5483,lng:-121.9886},
+  "santa rosa":{lat:38.4404,lng:-122.7141},"walnut creek":{lat:37.9101,lng:-122.0652},
+  "irvine":{lat:33.6846,lng:-117.8265},"anaheim":{lat:33.8366,lng:-117.9143},
+  "newport beach":{lat:33.6189,lng:-117.9289},"laguna hills":{lat:33.6100,lng:-117.7000}
+};
 
-  function haversine(a, b) {
-    if (!a || !b) return null;
-    const R = 3958.8, toRad = d => d * Math.PI / 180;
-    const dLat = toRad(b[0]-a[0]), dLon = toRad(b[1]-a[1]);
-    const h = Math.sin(dLat/2)**2 + Math.cos(toRad(a[0]))*Math.cos(toRad(b[0]))*Math.sin(dLon/2)**2;
-    return 2 * R * Math.asin(Math.sqrt(h));
-  }
+/* Orange County City Key Guide（示例静态表，需按官网完整维护） */
+const OC_CITIES = [
+  { city:"Aliso Viejo", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Anaheim", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Brea", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Buena Park", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Costa Mesa", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Cypress", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Dana Point", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Fountain Valley", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Fullerton", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Garden Grove", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Huntington Beach", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Irvine", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"La Habra", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"La Palma", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Ladera Ranch", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Laguna Beach", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Laguna Hills", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Laguna Niguel", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Laguna Woods", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Lake Forest", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Los Alamitos", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Mission Viejo", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Newport Beach", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Orange", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Placentia", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Rancho Santa Margarita", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"San Clemente", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"San Juan Capistrano", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Santa Ana", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Seal Beach", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Stanton", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Tustin", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Villa Park", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Westminster", board:"Orange County REALTORS", mls:"CRMLS" },
+  { city:"Yorba Linda", board:"Orange County REALTORS", mls:"CRMLS" }
+];
 
-  function geocode(text) {
-    if (!text) return null;
-    const t = text.toLowerCase().trim();
-    for (const key of Object.keys(GEO)) if (t.includes(key)) return GEO[key];
-    const zipMap = [ [/^95(0[0-9]{2}|1[0-9]{2})/, 'cupertino'], [/^94(0[0-9]{2}|1[0-9]{2})/, 'san mateo'], [/^94(1[0-9]{2}|2[0-9]{2}|3[0-9]{2})/, 'san francisco'], [/^94(5[0-9]{2}|6[0-9]{2})/, 'pleasanton'], [/^95(1[0-9]{2}|2[0-9]{2})/, 'san jose'], [/^92(7[0-9]{2}|8[0-9]{2})/, 'orange'], [/^9(5[0-9]{3})/, 'sacramento'] ];
-    for (const [re, city] of zipMap) if (re.test(t)) return GEO[city] || null;
-    return null;
-  }
+/* 推荐映射：County → 首选 Board 顺序 */
+const COUNTY_TO_BOARDS = {
+  "Mendocino County":["BAREIS"],"Sonoma County":["BAREIS"],"Napa County":["BAREIS"],
+  "Solano County":["BAREIS"],"Marin County":["BAREIS"],
+  "Alameda County":["Bay East","BridgeMLS"],"Contra Costa County":["CCAR","Bay East","BridgeMLS"],
+  "Nevada County":["MetroList"],"Placer County":["MetroList"],"El Dorado County":["MetroList"],
+  "Amador County":["MetroList"],"Sacramento County":["MetroList"],"San Joaquin County":["MetroList"],
+  "Stanislaus County":["MetroList"],"Merced County":["MetroList"],"Yolo County":["MetroList"],
+  "San Mateo County":["MLSListings"],"Santa Clara County":["MLSListings"],
+  "Santa Cruz County":["MLSListings"],"San Benito County":["MLSListings"],"Monterey County":["MLSListings"],
+  "San Francisco County":["SFARMLS"],
+  "Orange County":["Orange County REALTORS"]
+};
 
-  function selectedAreas() {
-    return Array.from(document.querySelectorAll('input[name="area"]:checked')).map(cb => cb.value);
-  }
+/* =========================================================
+   2. 渲染 County 多选（分组 + 搜索）
+   ========================================================= */
+const selectedCounties = new Set();
+const countyBox = document.getElementById("countyBox");
+const countyChips = document.getElementById("countyChips");
+const countySearch = document.getElementById("countySearch");
 
-  // 生成单个卡片 HTML 的函数
-  function generateCardHTML(b, areas, hasMls, isPrimary) {
-    const distText = b.dist != null ? `${b.dist.toFixed(1)} miles from your location` : 'Location not recognized';
-    const orderBadge = b.mlsOrder === 'board_first'
-      ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 Board 后 MLS</span>'
-      : b.mlsOrder === 'mls_first'
-        ? '<span class="badge-pill warn" style="background:#d9534f; border:none;">关键：先 MLS 后 Board</span>'
-        : '<span class="badge-pill">加入顺序需确认</span>';
-
-    return `
-      <div class="rec-card">
-        <div class="rec-title">${b.short}</div>
-        <div class="rec-sub">${b.name}</div>
-        ${isPrimary ? orderBadge : ''}
-        
-        <div class="data-grid">
-          <div class="data-card">
-            <div class="num">${b.bqAgents}</div>
-            <div class="lbl">BQ 活跃经纪人预估</div>
-          </div>
-          <div class="data-card">
-            <div class="num" style="font-size:18px; margin-top:6px; font-family:'Inter',sans-serif;">${distText}</div>
-            <div class="lbl">直线距离预估</div>
-          </div>
-        </div>
-
-        <div class="section" style="margin-top: 24px;">
-          <h3>Matching Highlights</h3>
-          <ul>
-            <li>覆盖区域：${b.covers.filter(c => areas.includes(c)).map(c => AREA_LABEL[c] || c).join('、')}</li>
-            <li>${b.mlsOrderText}</li>
-            ${b.commercial ? '<li>该 Board 特别适合大量商业交易</li>' : ''}
-          </ul>
-        </div>
-
-        <div class="section">
-          <h3>Key Actions</h3>
-          <div class="alert-box ${b.mlsOrder === 'board_first' || hasMls === 'yes' ? 'warn' : ''}">
-            <div>
-              <strong>操作提示：</strong><br>
-              ${b.mlsOrderText}<br>
-              ${hasMls === 'yes' && b.mlsOrder === 'board_first' ? '<strong>注意：您已有 MLS 账号，但该 Board 要求先 Board 后 MLS，请务必电话确认！</strong>' : ''}
-            </div>
-          </div>
-          <ul>
-            <li>Office: ${b.office}</li>
-            <li>Phone: ${b.phone}　|　Web: <a href="${b.site}" target="_blank" rel="noopener">${b.site}</a></li>
-            <li>需向 Board 确认：价格、billing cycle、MLS 覆盖范围、lockbox system。</li>
-            ${b.notes.map(n => `<li>${n}</li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    `;
-  }
-
-  function run() {
-    const name = $('name').value.trim();
-    const address = $('address').value.trim();
-    const areas = selectedAreas();
-    const hasMls = $('hasMls').value;
-    const commercial = $('commercialSelect').value === 'yes';
-    
-    const resultEmpty = $('result-empty');
-    const resultContent = $('result-content');
-
-    if (!areas.length) {
-      alert("请至少勾选一个主要交易区域！");
-      return;
-    }
-
-    let matched = BOARDS.filter(b => b.covers.some(c => areas.includes(c)));
-    if (commercial || areas.includes('commercial')) {
-      const cabb = BOARDS.find(b => b.id === 'CABB');
-      if (cabb && !matched.some(b => b.id === 'CABB')) matched.push(cabb);
-    }
-
-    const seen = new Set();
-    matched = matched.filter(b => { if (seen.has(b.id)) return false; seen.add(b.id); return true; });
-
-    const agentGeo = geocode(address);
-
-    matched = matched.map(b => {
-      const boardGeo = GEO[b.city.toLowerCase()] || null;
-      const dist = haversine(agentGeo, boardGeo);
-      
-      const areaHits = b.covers.filter(c => areas.includes(c)).length;
-      let score = areaHits * 1000; 
-
-      if (dist != null) {
-         score += Math.max(0, 100 - dist); 
-      }
-      if (commercial && b.commercial) score += 500;
-      
-      return { ...b, dist, score };
-    }).sort((a, b) => b.score - a.score);
-
-    if (!matched.length) {
-      resultEmpty.style.display = 'none';
-      resultContent.style.display = 'block';
-      resultContent.innerHTML = `
-        <div class="hero-image">
-           <div class="hero-badge"><span class="badge-pill gold">需人工评估</span></div>
-        </div>
-        <div class="result-body">
-          <div class="rec-title">No Direct Matches</div>
-          <div class="rec-sub">当前交易区域不在 BQ 现有的 Board 覆盖范围内</div>
-          <div class="section">
-            <h3>Next Steps</h3>
-            <ul>
-              <li>提交 BQ 咨询/申请表：<a href="https://bqrealtygroup.com/thebqteam/office-policy-and-instruction/641-bq%E3%80%81" target="_blank" rel="noopener">BQ 申请表与咨询</a></li>
-              <li>公司会先评估是否有其他已加入 Board 适合你的情况；若无，再评估新增 Board 的成本。</li>
-            </ul>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // 获取分数最高的推荐（如果分数相同，则并列展示）
-    const topScore = matched[0].score;
-    const primaries = matched.filter(b => topScore - b.score < 100); // 分数差距极小视为并列
-    const alternates = matched.filter(b => topScore - b.score >= 100);
-
-    resultEmpty.style.display = 'none';
-    resultContent.style.display = 'block';
-
-    let primariesHTML = `<div class="rec-group-title">Top Recommendations</div>`;
-    primaries.forEach((p, index) => {
-        primariesHTML += generateCardHTML(p, areas, hasMls, index === 0);
+function renderCountyList(filter=""){
+  const f = filter.trim().toLowerCase();
+  countyBox.innerHTML = "";
+  BOARD_GROUPS.forEach(g=>{
+    const items = g.counties.filter(c=>!f || c.toLowerCase().includes(f));
+    if(!items.length) return;
+    const title = document.createElement("div");
+    title.className = "group-title";
+    title.textContent = g.board + (g.note ? `（${g.note}）` : "");
+    countyBox.appendChild(title);
+    items.forEach(c=>{
+      const id = `county_${g.board}_${c}`;
+      const row = document.createElement("label");
+      row.className = "county-item";
+      row.innerHTML = `<input type="checkbox" id="${id}" ${selectedCounties.has(c)?"checked":""}
+        onchange="toggleCounty('${c}', this.checked)">
+        <span>${c}</span><small>${g.board}</small>`;
+      countyBox.appendChild(row);
     });
+  });
+}
 
-    resultContent.innerHTML = `
-      <div class="hero-image">
-        <div class="hero-badge">
-          <span class="badge-pill gold">Recommendation</span>
-        </div>
-      </div>
-      
-      <div class="result-body">
-        ${primariesHTML}
+function toggleCounty(county, checked){
+  if(checked) selectedCounties.add(county); else selectedCounties.delete(county);
+  renderChips();
+  updateOCVisibility();
+}
 
-        <div class="section">
-          <h3>Process Next Step</h3>
-          <ul>
-            <li><strong>下载 BQ 官方申请表：</strong> <a href="https://bqrealtygroup.com/thebqteam/office-policy-and-instruction/641-bq%E3%80%81" target="_blank" rel="noopener" style="font-weight:600;">点击此处进入 BQ 申请页面</a></li>
-            <li><strong>回收确认表单：</strong> <a href="board-selection.html" target="_blank" style="font-weight:600; color:var(--gold-primary); border-bottom:2px solid var(--gold-primary);">请点击此处选择您最终决定加入的 Board 并下载信息汇总表</a></li>
-            <li>填写后发 HR (hr@bqrealtygroup.com) 检查 → DocuSign 给 broker@bqrealtygroup.com 签字 (Jing Qin) → 发送给 Board。</li>
-          </ul>
-        </div>
+function renderChips(){
+  countyChips.innerHTML = "";
+  selectedCounties.forEach(c=>{
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = c;
+    countyChips.appendChild(chip);
+  });
+}
 
-        ${alternates.length ? `
-          <div class="alt-section">
-            <h3>Other Options</h3>
-            ${alternates.map(a => `
-              <div class="alt-card">
-                <div class="alt-info">
-                  <h4>${a.short}</h4>
-                  <p>${a.mlsOrderText}</p>
-                  <p style="margin-top:4px; color:#b89b5e;">${a.bqAgents} BQ 经纪人活跃</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
-      </div>
-    `;
+function updateOCVisibility(){
+  const hasOC = [...selectedCounties].includes("Orange County");
+  document.getElementById("ocWrap").style.display = hasOC ? "block" : "none";
+  if(hasOC) populateOCCities();
+}
+
+countySearch.addEventListener("input", e=>renderCountyList(e.target.value));
+
+/* =========================================================
+   3. Orange County 城市查找
+   ========================================================= */
+const ocCitySearch = document.getElementById("ocCitySearch");
+const ocCitySelect = document.getElementById("ocCitySelect");
+const ocResult = document.getElementById("ocResult");
+
+function populateOCCities(filter=""){
+  const f = filter.trim().toLowerCase();
+  const list = OC_CITIES.filter(x=>!f || x.city.toLowerCase().includes(f));
+  ocCitySelect.innerHTML = `<option value="">— 选择城市查看对应 Board/MLS —</option>`;
+  list.forEach(x=>{
+    const opt = document.createElement("option");
+    opt.value = x.city;
+    opt.textContent = `${x.city} → ${x.board} / ${x.mls}`;
+    ocCitySelect.appendChild(opt);
+  });
+}
+ocCitySearch.addEventListener("input", e=>populateOCCities(e.target.value));
+ocCitySelect.addEventListener("change", e=>{
+  const city = e.target.value;
+  if(!city){ ocResult.textContent=""; return; }
+  const item = OC_CITIES.find(x=>x.city===city);
+  ocResult.innerHTML = `已选城市：<b>${item.city}</b>，对应 <b>${item.board}</b>，MLS：<b>${item.mls}</b>。` +
+    ` 参考：<a href="https://www.ocrealtors.org/cities" target="_blank" rel="noopener" style="color:var(--gold2)">OC City Key Guide</a>`;
+});
+
+/* =========================================================
+   4. 地址标准化 + 距离估算
+   ========================================================= */
+function parseCity(address){
+  const s = address.trim().toLowerCase().replace(/,?\s*(ca|california)\s*\d{0,5}/,"").replace(/\d{5}/,"").trim();
+  if(CITY_COORDS[s]) return s;
+  for(const k of Object.keys(CITY_COORDS)){ if(s.includes(k)) return k; }
+  return "";
+}
+function haversine(a,b){
+  const R=3959, dLat=(b.lat-a.lat)*Math.PI/180, dLng=(b.lng-a.lng)*Math.PI/180;
+  const la1=a.lat*Math.PI/180, la2=b.lat*Math.PI/180;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+
+/* =========================================================
+   5. 生成推荐
+   ========================================================= */
+let currentSnapshot = null;
+
+document.getElementById("generateBtn").addEventListener("click", ()=>{
+  const address = document.getElementById("address").value.trim();
+  if(!address){ toast("请填写住址/培训地点（必填）"); return; }
+  if(selectedCounties.size===0){ toast("请至少选择一个主要交易区域 County（必填）"); return; }
+
+  const hasMLS = document.getElementById("hasMLS").value;
+  const commercial = document.getElementById("commercial").value;
+  const preferBQ = document.getElementById("preferBQ").checked;
+  const agentName = document.getElementById("agentName").value.trim();
+
+  /* 计算每个候选 Board 命中次数 */
+  const boardScore = {};
+  selectedCounties.forEach(c=>{
+    (COUNTY_TO_BOARDS[c]||[]).forEach(b=>{ boardScore[b]=(boardScore[b]||0)+1; });
+  });
+  let candidates = Object.keys(boardScore).sort((a,b)=>boardScore[b]-boardScore[a]);
+  if(!candidates.length){ toast("未匹配到 Board，请检查 County 选择"); return; }
+
+  const topBoard = candidates[0];
+  const office = BOARD_OFFICES[topBoard];
+
+  /* 距离估算 */
+  const city = parseCity(address);
+  let distHtml = "";
+  if(city && office){
+    const d = haversine(CITY_COORDS[city], {lat:office.lat,lng:office.lng});
+    distHtml = `<div class="stat"><div class="num">${d.toFixed(0)}</div>
+      <div class="lbl">英里（直线估算）</div>
+      <div class="tag">按 ${city} 到 ${office.city} 办公室估算，驾车时间以地图为准</div></div>`;
+  }else{
+    distHtml = `<div class="stat"><div class="num">—</div>
+      <div class="lbl">距离待确认</div>
+      <div class="tag">未能识别「${address}」，请填标准城市名或邮编（如 San Jose, CA 95112）</div></div>`;
   }
 
-  $('run').addEventListener('click', run);
-  
-  $('reset').addEventListener('click', () => {
-    $('name').value = ''; 
-    $('address').value = '';
-    document.querySelectorAll('input[name="area"]').forEach(cb => cb.checked = false);
-    $('hasMls').value = 'unknown';
-    $('commercialSelect').value = 'no'; 
-    $('acceptExisting').checked = true;
-    $('result-content').style.display = 'none';
-    $('result-empty').style.display = 'flex';
-  });
-})();
+  /* 推荐快照 */
+  currentSnapshot = {
+    agentName, address, counties:[...selectedCounties], hasMLS, commercial, preferBQ,
+    topBoard, candidates, generatedAt:new Date().toISOString()
+  };
+  document.getElementById("snapshot").textContent =
+    `推荐于 ${new Date().toLocaleString()} · 依据：${[...selectedCounties].join("、")} · ${preferBQ?"优先 BQ 已加入 Board":""}`;
+
+  /* 顺序提示 */
+  const orderBadge = document.getElementById("orderBadge");
+  if(hasMLS==="是"){ orderBadge.textContent="已有 MLS：可直接申请 Board"; }
+  else if(hasMLS==="否"){ orderBadge.textContent="关键：先 MLS 后 Board"; }
+  else { orderBadge.textContent="关键：先确认 MLS 状态"; }
+
+  /* 商业地产提示 */
+  const commercialWarn = commercial==="是"
+    ? `<div class="warnbox">你选择了商业地产：当前推荐主要针对住宅 Board，商业 Board/MLS 需另行确认，建议联系 BQ 顾问复核。</div>` : "";
+
+  /* 跨 Board 提示 */
+  const crossBoardWarn = candidates.length>1
+    ? `<div class="warnbox">你选择的区域覆盖多个 Board（${candidates.join(" / ")}），可能需要加入多个 Board/MLS，请与 BQ 确认。</div>` : "";
+
+  /* 费用/规则勾选清单 */
+  const checklist = `
+    <div class="sec-title">打电话前勾选确认</div>
+    <div class="checklist">
+      <label><input type="checkbox"> 价格 / 会员费 / 月费</label>
+      <label><input type="checkbox"> billing cycle</label>
+      <label><input type="checkbox"> MLS 覆盖范围</label>
+      <label><input type="checkbox"> lockbox system</label>
+      <label><input type="checkbox"> 加入顺序（先 MLS 还是先 Board）</label>
+    </div>`;
+
+  /* 步骤条（按批注：官网下载申请表 → 填写 → HR 检查 → DocuSign → 发 Board；无 template 不加链接） */
+  const steps = `
+    <div class="sec-title">PROCESS NEXT STEP</div>
+    <ol class="steps">
+      <li>到 <b>${topBoard}</b> 官网下载加入申请表（${office.web?`<a href="${office.web}" target="_blank" rel="noopener" style="color:#1f6feb">${office.web}</a>`:"以官网为准"}）。</li>
+      <li>填写申请表，准备所需材料。</li>
+      <li>发 HR（<b>hr@bqrealtygroup.com</b>）检查。</li>
+      <li>DocuSign 给 <b>broker@bqrealtygroup.com</b> 签字（Jing Qin）。</li>
+      <li>发送给 Board，保留回执。</li>
+    </ol>
+    <div class="hint" style="color:#777">注：如 BQ 暂无官方 template，页面不提供下载/回收外链，回收在下方内嵌表单完成。</div>`;
+
+  /* 内嵌回收表单 */
+  const feedback = `
+    <details class="feedback">
+      <summary>更新我的 Board 进度（回收信息）</summary>
+      <div class="grid">
+        <div>
+          <label>当前状态</label>
+          <select id="fbStatus">
+            <option>未申请</option><option>已提交申请</option><option>审核中</option>
+            <option>已加入</option><option>已放弃</option>
+          </select>
+        </div>
+        <div>
+          <label>最终加入的 Board</label>
+          <select id="fbBoard">
+            ${candidates.map(b=>`<option ${b===topBoard?"selected":""}>${b}</option>`).join("")}
+            <option>其他（备注）</option>
+          </select>
+        </div>
+        <div>
+          <label>加入/提交日期</label>
+          <input id="fbDate" type="date" />
+        </div>
+        <div>
+          <label>是否通过 BQ 代办</label>
+          <select id="fbBQ"><option>是</option><option>否</option></select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label>若未按推荐走，原因</label>
+          <select id="fbReason">
+            <option value="">— 可选 —</option>
+            <option>费用高</option><option>距离远</option><option>已有其他 Board</option>
+            <option>客户要求</option><option>其他</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label>备注</label>
+          <textarea id="fbNote" rows="2" placeholder="费用、耗时、lockbox 等"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-sm" style="margin-top:12px" onclick="submitFeedback()">保存进度</button>
+      <button class="btn btn-ghost btn-sm" style="margin-top:12px;margin-left:8px" onclick="contactAdvisor()">联系 BQ 顾问复核</button>
+    </details>`;
+
+  document.getElementById("resultArea").innerHTML = `
+    <div class="card">
+      <h3>${topBoard}</h3>
+      <div class="org">${topBoard} · ${office.city}</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">—</div>
+          <div class="lbl">BQ 活跃经纪人预估</div>
+          <div class="tag">示例数据，待接入真实统计（口径：近 30 天活跃）</div>
+        </div>
+        ${distHtml}
+      </div>
+
+      <div class="sec-title">MATCHING HIGHLIGHTS</div>
+      <div class="hl">— 覆盖区域：${[...selectedCounties].join("、")}</div>
+      <div class="hl">— 推荐依据：${candidates.join(" / ")}（按 County 命中排序）</div>
+      <div class="hl">— ${hasMLS==="是"?"已有 MLS 账号，可直接申请 Board":"建议先确认/加入 MLS，再申请 Board"}</div>
+      ${commercialWarn}
+      ${crossBoardWarn}
+
+      <div class="sec-title">KEY ACTIONS</div>
+      <div class="tip">
+        <b>操作提示：</b>${hasMLS==="是"
+          ? "已有 MLS 账号，可直接向 Board 提交申请；提交前电话确认费用与 lockbox。"
+          : "加入顺序请先电话向 Board 确认；通常先 MLS 后 Board。"}
+      </div>
+      <ul class="steps">
+        <li>Office：${office.city}</li>
+        <li>Phone：${office.phone||"以官网为准"} ｜ Web：<a href="${office.web}" target="_blank" rel="noopener" style="color:#1f6feb">${office.web}</a></li>
+        <li>需向 Board 确认：价格、billing cycle、MLS 覆盖范围、lockbox system。</li>
+      </ul>
+      ${checklist}
+      ${steps}
+      ${feedback}
+    </div>`;
+});
+
+/* =========================================================
+   6. 回收提交 / 联系顾问 / 清理
+   ========================================================= */
+function submitFeedback(){
+  if(!currentSnapshot){ toast("请先生成推荐"); return; }
+  const record = {
+    ...currentSnapshot,
+    status: document.getElementById("fbStatus").value,
+    finalBoard: document.getElementById("fbBoard").value,
+    date: document.getElementById("fbDate").value,
+    viaBQ: document.getElementById("fbBQ").value,
+    reason: document.getElementById("fbReason").value,
+    note: document.getElementById("fbNote").value,
+    submittedAt: new Date().toISOString()
+  };
+  /* 本地暂存；接后台时改为 fetch('/api/board-feedback', {method:'POST', body:JSON.stringify(record)}) */
+  const key = "bq_board_feedback";
+  const list = JSON.parse(localStorage.getItem(key)||"[]");
+  list.push(record);
+  localStorage.setItem(key, JSON.stringify(list));
+  toast("进度已保存（本地暂存，待接后台）");
+}
+
+function contactAdvisor(){
+  toast("已记录：将由 BQ 顾问复核（接后台后生成回访 token 链接）");
+}
+
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+  document.getElementById("agentName").value="";
+  document.getElementById("address").value="";
+  selectedCounties.clear();
+  renderCountyList(); renderChips(); updateOCVisibility();
+  document.getElementById("hasMLS").value="不确定";
+  document.getElementById("commercial").value="否";
+  document.getElementById("preferBQ").checked=true;
+  document.getElementById("resultArea").innerHTML = `<div class="card"><h3>请填写左侧信息</h3><div class="org">生成后显示推荐与进度回收。</div></div>`;
+  document.getElementById("snapshot").textContent="";
+  currentSnapshot=null;
+});
+
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* 初始化 */
+renderCountyList();
+renderChips();
 </script>
 </body>
 </html>
