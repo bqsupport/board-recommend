@@ -1,1 +1,19 @@
-
+{
+  "source": "https://www.mlslistings.com/FindACompany/Profile/108913",
+  "company": "BQ Realty",
+  "address": "1631 N 1ST ST STE 100, SAN JOSE 95112",
+  "phone": "(408) 800-5988",
+  "fetchedAt": "2026-12-24",
+  "agentsTotal": 202,
+  "officeListings": 9,
+  "agentsWithListings": [
+    "Bill Qin",
+    "Chloe Zhu",
+    "Maureen Mou",
+    "Lei Peng",
+    "Hang Zhao",
+    "Alex Li"
+  ],
+  "activeDefinition": "当前有 Active/Pending Office Listing 的经纪人（非完整成交活跃口径）",
+  "note": "数据来自 MLSListings 公司 Profile 页；完整活跃度需接个人交易记录/API"
+}
