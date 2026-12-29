@@ -57,8 +57,6 @@
   .snapshot{font-size:11px;color:var(--muted);margin-top:6px}
   .toast{position:fixed;right:20px;bottom:20px;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;font-size:13px}
   .toast.show{opacity:1}
-
-  /* Board 卡片：亮色文字，深色背景可读 */
   .board-option{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:var(--panel2);color:var(--text)}
   .board-option h4{margin:0 0 6px;color:var(--gold2);font-size:15px}
   .board-option div{color:var(--text);margin:3px 0}
@@ -126,7 +124,7 @@ const FALLBACK_BOARDS = [
   {name:"BAREIS", mls:"BAREIS MLS", counties:["Mendocino County","Sonoma County","Napa County","Solano County","Marin County"], office:"Santa Rosa", phone:"", web:"https://www.bareis.com", application:"https://www.bareis.com", steps:["到官网填写加入申请表","发 HR 检查","DocuSign 签字","发送给 Board"], commercial:false},
   {name:"MetroList", mls:"MetroList", counties:["Nevada County","Placer County","El Dorado County","Amador County","Sacramento County","San Joaquin County","Stanislaus County","Merced County","Yolo County"], office:"Sacramento", phone:"", web:"https://www.metrolist.com", application:"https://www.metrolist.com", steps:["到官网填写加入申请表","发 HR 检查","DocuSign 签字","发送给 Board"], commercial:false},
   {name:"Orange County REALTORS", mls:"CRMLS", counties:["Orange County"], office:"Laguna Hills", phone:"714-375-9313", web:"https://www.ocrealtors.org", application:"https://www.ocrealtors.org", steps:["到官网填写加入申请表","发 HR 检查","DocuSign 签字","发送给 Board"], commercial:false},
-  {name:"CA Association of Business Brokers (CABB)", mls:"CABB", counties:[], office:"Fresno", phone:"866-972-2220", address:"4747 N. First Street, STE 140, Fresno CA, 93726", web:"https://cabb.org/", application:"https://cabb.org/civicrm/contribute/transact?reset=1&id=21", discount_code:"sfmjc5s6j", discount_note:"$100-$162 discount", steps:["到 CABB 申请表页面填写并提交","发 HR 检查","DocuSign 签字","保留回执"], commercial:true}
+  {name:"CA Association of Business Brokers (CABB)", mls:"CABB", counties:[], office:"Fresno", phone:"866-972-2220", address:"4747 N. First Street, STE 140, Fresno CA, 93726", web:"https://cabb.org/", application:"https://cabb.org/civicrm/contribute/transact?reset=1&id=21", discount_code:"sfmjcs5s6j", discount_note:"$100-$162 discount", steps:["到 CABB 申请表页面填写并提交","发 HR 检查","DocuSign 签字","保留回执"], commercial:true}
 ];
 
 async function loadBoards(){
@@ -193,6 +191,19 @@ function renderChips(){
 
 countySearch.addEventListener("input", e=>renderCountyList(e.target.value));
 
+function parseCity(address){
+  const s = address.toLowerCase();
+  if(s.includes("san jose")) return "san jose";
+  if(s.includes("san francisco")) return "san francisco";
+  if(s.includes("oakland")) return "oakland";
+  if(s.includes("fremont")) return "fremont";
+  if(s.includes("sacramento")) return "sacramento";
+  if(s.includes("irvine")) return "irvine";
+  if(s.includes("walnut creek")) return "walnut creek";
+  if(s.includes("santa rosa")) return "santa rosa";
+  return "";
+}
+
 document.getElementById("generateBtn").addEventListener("click", async ()=>{
   const address = document.getElementById("address").value.trim();
   if(!address){ toast("请填写住址/培训地点（必填）"); return; }
@@ -243,7 +254,7 @@ document.getElementById("generateBtn").addEventListener("click", async ()=>{
   document.getElementById("resultArea").innerHTML = `
     <div class="card">
       <h3>${top.name}</h3>
-      <div class="org">${top.name} · ${top.mls}</div>
+      <div class="org">${top.mls}</div>
       <div class="stats">
         <div class="stat">
           <div class="num">${stats.agentsTotal}</div>
