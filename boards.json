@@ -1,1 +1,109 @@
-
+{
+  "updated_at": "2026-12-28",
+  "source": "https://bqrealtygroup.com/thebqteam/contract-information",
+  "note": "Board 清单不定期更新；更新 HUB 后替换本文件即可，无需改 index.html",
+  "boards": [
+    {
+      "name": "Bay East",
+      "mls": "Bay East MLS",
+      "counties": ["Alameda County"],
+      "office": "Fremont",
+      "phone": "",
+      "web": "https://www.bayeast.org",
+      "application": "https://www.bayeast.org",
+      "steps": ["到官网下载/填写加入申请表", "发 HR（hr@bqrealtygroup.com）检查", "DocuSign 给 broker@bqrealtygroup.com 签字", "发送给 Board 并保留回执"],
+      "commercial": false
+    },
+    {
+      "name": "BridgeMLS",
+      "mls": "BridgeMLS",
+      "counties": ["Alameda County", "Contra Costa County"],
+      "office": "Oakland",
+      "phone": "",
+      "web": "https://www.bridgemls.com",
+      "application": "https://www.bridgemls.com",
+      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "commercial": false
+    },
+    {
+      "name": "CCAR",
+      "mls": "CCAR",
+      "counties": ["Contra Costa County"],
+      "office": "Walnut Creek",
+      "phone": "925.295.1270",
+      "web": "https://ccartoday.com/",
+      "application": "https://members.ccartoday.com/app/member-signup",
+      "steps": ["在线填写 CCAR 申请表", "发 HR 检查", "DocuSign 签字", "提交并保留回执"],
+      "commercial": false
+    },
+    {
+      "name": "MLSListings",
+      "mls": "MLSListings",
+      "counties": ["San Mateo County","Santa Clara County","Santa Cruz County","San Benito County","Monterey County"],
+      "office": "San Jose",
+      "phone": "",
+      "web": "https://www.mlslistings.com",
+      "application": "https://www.mlslistings.com",
+      "steps": ["确认是否已有 MLSListings 账号", "到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "提交并保留回执"],
+      "commercial": false
+    },
+    {
+      "name": "SFARMLS",
+      "mls": "SFARMLS",
+      "counties": ["San Francisco County"],
+      "office": "San Francisco",
+      "phone": "",
+      "web": "https://www.sfarmls.com",
+      "application": "https://www.sfarmls.com",
+      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "commercial": false
+    },
+    {
+      "name": "BAREIS",
+      "mls": "BAREIS MLS",
+      "counties": ["Mendocino County","Sonoma County","Napa County","Solano County","Marin County"],
+      "office": "Santa Rosa",
+      "phone": "",
+      "web": "https://www.bareis.com",
+      "application": "https://www.bareis.com",
+      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "commercial": false
+    },
+    {
+      "name": "MetroList",
+      "mls": "MetroList",
+      "counties": ["Nevada County","Placer County","El Dorado County","Amador County","Sacramento County","San Joaquin County","Stanislaus County","Merced County","Yolo County"],
+      "office": "Sacramento",
+      "phone": "",
+      "web": "https://www.metrolist.com",
+      "application": "https://www.metrolist.com",
+      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "commercial": false
+    },
+    {
+      "name": "Orange County REALTORS",
+      "mls": "CRMLS",
+      "counties": ["Orange County"],
+      "office": "Laguna Hills",
+      "phone": "714-375-9313",
+      "web": "https://www.ocrealtors.org",
+      "application": "https://www.ocrealtors.org",
+      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "commercial": false
+    },
+    {
+      "name": "CA Association of Business Brokers (CABB)",
+      "mls": "CABB",
+      "counties": [],
+      "office": "Fresno",
+      "phone": "866-972-2220",
+      "address": "4747 N. First Street, STE 140, Fresno CA, 93726",
+      "web": "https://cabb.org/",
+      "application": "https://cabb.org/civicrm/contribute/transact?reset=1&id=21",
+      "discount_code": "sfmjc5s6j",
+      "discount_note": "$100-$162 discount",
+      "steps": ["到 CABB 申请表页面填写并提交", "发 HR 检查", "DocuSign 签字", "保留回执"],
+      "commercial": true
+    }
+  ]
+}
