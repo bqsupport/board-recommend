@@ -32,7 +32,6 @@
   .county-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
   .county-item:hover{background:#222731}
   .county-item input{accent-color:var(--gold);width:auto}
-  .county-item small{color:var(--muted);margin-left:auto;font-size:11px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chip{background:#222731;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--text)}
   .search{width:100%;margin-bottom:6px}
@@ -58,10 +57,14 @@
   .snapshot{font-size:11px;color:var(--muted);margin-top:6px}
   .toast{position:fixed;right:20px;bottom:20px;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;font-size:13px}
   .toast.show{opacity:1}
-  .board-option{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:var(--panel2)}
+
+  /* Board 卡片：亮色文字，深色背景可读 */
+  .board-option{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:var(--panel2);color:var(--text)}
   .board-option h4{margin:0 0 6px;color:var(--gold2);font-size:15px}
+  .board-option div{color:var(--text);margin:3px 0}
   .board-option a{color:var(--gold2)}
-  .commercial-box{background:#2a1f1f;border:1px solid #5a2a2a;color:#ffb4b4;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px}
+  .board-option .steps{color:var(--text);margin-top:8px}
+  .board-option .steps li{color:var(--text)}
 </style>
 </head>
 <body>
@@ -190,17 +193,6 @@ function renderChips(){
 
 countySearch.addEventListener("input", e=>renderCountyList(e.target.value));
 
-function parseCity(address){
-  const s = address.trim().toLowerCase();
-  if(s.includes("san jose")) return "san jose";
-  if(s.includes("san francisco")) return "san francisco";
-  if(s.includes("oakland")) return "oakland";
-  if(s.includes("fremont")) return "fremont";
-  if(s.includes("sacramento")) return "sacramento";
-  if(s.includes("irvine")) return "irvine";
-  return "";
-}
-
 document.getElementById("generateBtn").addEventListener("click", async ()=>{
   const address = document.getElementById("address").value.trim();
   if(!address){ toast("请填写住址/培训地点（必填）"); return; }
@@ -208,7 +200,6 @@ document.getElementById("generateBtn").addEventListener("click", async ()=>{
 
   const hasMLS = document.getElementById("hasMLS").value;
   const commercial = document.getElementById("commercial").value;
-  const agentName = document.getElementById("agentName").value.trim();
 
   const stats = await loadMLSStats();
 
@@ -216,12 +207,13 @@ document.getElementById("generateBtn").addEventListener("click", async ()=>{
   if(commercial==="是"){
     const cabb = BOARDS.find(b=>b.commercial);
     if(cabb) matches.push(cabb);
-  }
-  selectedCounties.forEach(c=>{
-    BOARDS.filter(b=>!b.commercial && b.counties.includes(c)).forEach(b=>{
-      if(!matches.includes(b)) matches.push(b);
+  }else{
+    selectedCounties.forEach(c=>{
+      BOARDS.filter(b=>!b.commercial && b.counties.includes(c)).forEach(b=>{
+        if(!matches.includes(b)) matches.push(b);
+      });
     });
-  });
+  }
 
   if(!matches.length){ toast("未匹配到 Board，请检查 County"); return; }
 
