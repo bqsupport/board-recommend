@@ -100,7 +100,7 @@
       "address": "4747 N. First Street, STE 140, Fresno CA, 93726",
       "web": "https://cabb.org/",
       "application": "https://cabb.org/civicrm/contribute/transact?reset=1&id=21",
-      "discount_code": "sfmjc5s6j",
+      "discount_code": "sfmjcs5s6j",
       "discount_note": "$100-$162 discount",
       "steps": ["到 CABB 申请表页面填写并提交", "发 HR 检查", "DocuSign 签字", "保留回执"],
       "commercial": true
