@@ -1,17 +1,39 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "source": "https://bqrealtygroup.com/thebqteam/contract-information",
   "note": "Board 清单不定期更新；更新 HUB 后替换本文件即可，无需改 index.html",
   "boards": [
     {
-      "name": "Bay East",
+      "name": "Silicon Valley Association of REALTORS (SILVAR)",
+      "mls": "MLSListings",
+      "counties": ["Santa Clara County", "San Mateo County"],
+      "office": "San Jose",
+      "phone": "",
+      "web": "https://www.silvar.org",
+      "application": "https://www.silvar.org",
+      "steps": ["确认是否已有 MLSListings 账号", "到 SILVAR 官网填写加入申请表", "发 HR（hr@bqrealtygroup.com）检查", "DocuSign 给 broker@bqrealtygroup.com 签字", "提交并保留回执"],
+      "commercial": false
+    },
+    {
+      "name": "Santa Clara County Association of REALTORS (SCCAOR)",
+      "mls": "MLSListings",
+      "counties": ["Santa Clara County"],
+      "office": "San Jose",
+      "phone": "408-445-8500",
+      "web": "https://www.sccaor.com",
+      "application": "https://www.sccaor.com",
+      "steps": ["确认是否已有 MLSListings 账号", "到 SCCAOR 官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "提交并保留回执"],
+      "commercial": false
+    },
+    {
+      "name": "Bay East Association of REALTORS",
       "mls": "Bay East MLS",
       "counties": ["Alameda County"],
       "office": "Fremont",
       "phone": "",
       "web": "https://www.bayeast.org",
       "application": "https://www.bayeast.org",
-      "steps": ["到官网下载/填写加入申请表", "发 HR（hr@bqrealtygroup.com）检查", "DocuSign 给 broker@bqrealtygroup.com 签字", "发送给 Board 并保留回执"],
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
@@ -22,11 +44,11 @@
       "phone": "",
       "web": "https://www.bridgemls.com",
       "application": "https://www.bridgemls.com",
-      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
-      "name": "CCAR",
+      "name": "Contra Costa Association of REALTORS (CCAR)",
       "mls": "CCAR",
       "counties": ["Contra Costa County"],
       "office": "Walnut Creek",
@@ -37,36 +59,25 @@
       "commercial": false
     },
     {
-      "name": "MLSListings",
-      "mls": "MLSListings",
-      "counties": ["San Mateo County","Santa Clara County","Santa Cruz County","San Benito County","Monterey County"],
-      "office": "San Jose",
-      "phone": "",
-      "web": "https://www.mlslistings.com",
-      "application": "https://www.mlslistings.com",
-      "steps": ["确认是否已有 MLSListings 账号", "到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "提交并保留回执"],
-      "commercial": false
-    },
-    {
-      "name": "SFARMLS",
+      "name": "San Francisco Association of REALTORS (SFAR)",
       "mls": "SFARMLS",
       "counties": ["San Francisco County"],
       "office": "San Francisco",
       "phone": "",
-      "web": "https://www.sfarmls.com",
-      "application": "https://www.sfarmls.com",
-      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "web": "https://www.sfar.org",
+      "application": "https://www.sfar.org",
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
-      "name": "BAREIS",
+      "name": "Bay Area Real Estate Information Services (BAREIS)",
       "mls": "BAREIS MLS",
       "counties": ["Mendocino County","Sonoma County","Napa County","Solano County","Marin County"],
       "office": "Santa Rosa",
       "phone": "",
       "web": "https://www.bareis.com",
       "application": "https://www.bareis.com",
-      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
@@ -77,7 +88,7 @@
       "phone": "",
       "web": "https://www.metrolist.com",
       "application": "https://www.metrolist.com",
-      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
@@ -88,7 +99,7 @@
       "phone": "714-375-9313",
       "web": "https://www.ocrealtors.org",
       "application": "https://www.ocrealtors.org",
-      "steps": ["到官网下载/填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
+      "steps": ["到官网填写加入申请表", "发 HR 检查", "DocuSign 签字", "发送给 Board"],
       "commercial": false
     },
     {
